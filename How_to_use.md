@@ -1,0 +1,58 @@
+# citygml-osm
+
+# 使い方
+
+## Step 1 : GMLからOSMへの変換
+
+第一段階ではPLATEAUの「3D都市モデル」の"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成します。
+
+![startup.pu](doc/startup.png)
+
+- (1) [GitHub-Release](https://github.com/yuuhayashi/citygml-osm/releases) から 'citygml-osm-1.3.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます
+  - [GitHub](https://github.com/yuuhayashi/citygml-osm)の右側にある「[Release](https://github.com/yuuhayashi/citygml-osm/releases)」欄から最新'Latest'版をダウンロードしてください
+
+- (2) [オープンデータ公開サイト](https://www.geospatial.jp/ckan/dataset/plateau)から「3D都市データ」をダウンロードする
+  - 「3D都市データ」（地域を選択）→「CityGML」→ ダウンロード
+
+- (3) ダウンロードしたZIPファイルを'任意のフォルダ'に解凍する。<br/>ファイル末尾が「`*.gml`」のファイルをため置きます。
+  - 解凍されたフォルダ → 「udx」 → 「bldg」 にZIPファイルがあり、このZIPを解凍すると 「`*.gml`」が得られます。
+
+- (4) コマンドターミナルから`run.sh`または`run.bat`を実行<br/>「`*.osm`」、「`*.org.osm`」、「`*.mrg.osm`」ファイルが生成される
+
+```:run.sh
+  $ cd (解凍先フォルダ)
+  $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 1st
+  $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 2nd
+  $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 3rd
+```
+
+- (5) JOSMを起動して、「`*.mrg.osm`」ファイルをJOSMにドロップしてください。<br/>生成されたデータを確認することができます。
+
+
+## Step 2 : 変換されたPOIの確認
+
+`run.sh`を実行して `*.mrg.osm` を作成した後に、JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認できるようになります。JOSMのフィルタ機能を使って `MLIT_PLATEAU:fixme` がついたPOIを表示することで確認できます。
+（但し、この重複確認機能のために `*.mrg.osm` をOpenStreetMapへアップロードすることはできなくなりました。）
+
+
+- (6) JOSM上で、変換後のPOIを確認します。<br/>不要な（アップロードしたくない）POIは削除してください。（JOSM上から消えたPOIは更新されません）
+  - JOSMで 既存データとの重複を確認し、PLATEAUデータのインポートをやめたい場合には その部分のPOIをJOSM上で「削除」してください。削除予定のPOIもそのPOIを「削除」することで削除を取りやめることができます。（削除予定のPOIをJOSM状に残すとそのPOIが削除されます）
+
+- (7) 不要な（アップロードしたくない）POIを削除したら、レイヤ「`*.mrg.osm`」を『名前をつけて保存』してください。保存ファイル名は「`checked.osm`」とします。
+  - 保存ファイル名は「`checked.osm`」固定です。
+  - 「`checked.osm`」や「`*.mrg.osm`」は、そのままではOSMにアップロードすることはできません（できるけど既存データを壊してしまいます）。
+
+## Step 3 : OpenStreetMapへアップロード
+
+- (8) コマンドターミナルから`uploader.sh`または`uploader.bat`を実行してください。<br/>「`upload.osm`」ファイルが生成されます。
+
+```:uploader.sh
+  $ cd (解凍先フォルダ)
+  $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 4th
+```
+
+- (9) JOSMを起動して、「`upload.osm`」ファイルをJOSMにドロップしてください。
+  - 生成された`upload.osm`は、JOSMで開くことで、OpenStreetMapへアップロードすることができます。
+
+- (10) レイヤ「`upload.osm`」を"アップロード"してください。
+  - アップロード実行前に、妥当性検証などを行って最終調整を行ってからアップロードしてください。
