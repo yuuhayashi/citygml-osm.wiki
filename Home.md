@@ -22,18 +22,6 @@ PLATEAUの「3D都市モデル」の"GMLファイル"から、OpenStreetMapへ�
 - アップデートを行いたくないPOIを手動で指定することができるようにしています。
 - アップロード前にJOSM上で最終的な目視チェックを行うことができる様にしています。
 
-
-## 生成物の例
-
-- 変換元ファイル: [53392547_bldg_6697_op2.gml](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.gml) ... 変換元のCityGMLファイル
-
-- 第一段階生成ファイル: [53392547_bldg_6697_op2.osm](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.osm) ... CityGMLファイルからOSMファイルへ変換
-
-- 第二段階生成ファイル: [53392547_bldg_6697_op2.org.osm](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.org.osm) ... 既存のOSMデータ
-
-- 第三段階生成ファイル: [53392547_bldg_6697_op2.mrg.osm](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.mrg.osm) ... 既存のOSMデータとマージしたOSMファイル
-
-
 ------
 
 ## Release note
@@ -42,13 +30,26 @@ PLATEAUの「3D都市モデル」の"GMLファイル"から、OpenStreetMapへ�
 
 
 ## [How to use / 使い方](How_to_use)
-### [How to use / 使い方](How_to_use)
+ - [How to use / 使い方](How_to_use)
+
 
 ## Specification / 仕様
-### [Transformation / データフォーマット変換](Transformation)
-### [既存POIとのオーバーラップ](Overlap)
-### 建物オブジェクトの構成例 : [建物リレーション / マルチポリゴン構成](doc/building/Relations)
-### [中空部分がある複合ビルディングの書き方](Building)
+
+### Transformation / データフォーマット変換
+ - [Transformation / データフォーマット変換](Transformation)
+
+### 既存POIとのオーバーラップ
+ - [既存POIとのオーバーラップ](Overlap)
+
+### 建物オブジェクトの構成例
+ - 建物オブジェクトの構成例 : [建物リレーション / マルチポリゴン構成](doc/building/Relations)
+ - [中空部分がある複合ビルディングの書き方](Building)
+
+### 生成物の例
+- 変換元ファイル: [53392547_bldg_6697_op2.gml](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.gml) ... 変換元のCityGMLファイル
+- 第一段階生成ファイル: [53392547_bldg_6697_op2.osm](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.osm) ... CityGMLファイルからOSMファイルへ変換
+- 第二段階生成ファイル: [53392547_bldg_6697_op2.org.osm](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.org.osm) ... 既存のOSMデータ
+- 第三段階生成ファイル: [53392547_bldg_6697_op2.mrg.osm](https://yuuhayashi.github.io/citygml-osm/src/test/resources/53392547_bldg_6697_op2.mrg.osm) ... 既存のOSMデータとマージしたOSMファイル
 
 
 ## 内部資料
