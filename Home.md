@@ -2,7 +2,7 @@
 
 PLATEAUの「3D都市モデル」の"GMLファイル"から、OpenStreetMapへのJOSM用のOSMデータを生成します。
 
-![Screenshot.png](https://yuuhayashi.github.io/citygml-osm/doc/Screenshot.png)
+![Screenshot.png](doc/Screenshot.png)
 
 - PLATEAUの「3D都市モデル」の"GMLファイル"から、OpenStreetMap形式に変換します。
   - 複合建物は「[リレーション:building](https://wiki.openstreetmap.org/wiki/JA:%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA3D%E3%81%AE%E5%BB%BA%E7%89%A9)」へ変換します。
