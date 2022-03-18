@@ -270,7 +270,7 @@ OSMファイルへの変換項目
 
 ## POI構成
 
-- 接触した建物は「リレーション:type=building」に変換します　－＞ [リレーション / マルチポリゴン構成](doc/building/Relations.md)
+- 接触した建物は「リレーション:type=building」に変換します　－＞ [リレーション / マルチポリゴン構成](doc/building/Relations)
 
 
 # 既存POIとのオーバーラップ
@@ -404,9 +404,15 @@ OSMファイルへの変換項目
  - [Release note](Release)
 
 
+## Specification / 仕様
+
+- 建物オブジェクトの構成例 : [建物リレーション / マルチポリゴン構成](doc/building/Relations)
+
+
 ## 内部資料
 
 - [クラス関連図](doc/citygml/class.png)
+
 - [データベース テーブル 関連図](doc/citygml/dbTables.png)
 
 
