@@ -37,6 +37,7 @@ PLATEAUの「3D都市モデル」の"GMLファイル"から、OpenStreetMapへ�
 
 ### Transformation / データフォーマット変換
  - [Transformation / データフォーマット変換](Transformation)
+   - 2nd : [OsmUpdater](OsmUpdater)
 
 ### 既存POIとのオーバーラップ
  - [既存POIとのオーバーラップ](Overlap)
