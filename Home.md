@@ -407,6 +407,7 @@ OSMファイルへの変換項目
 ## Specification / 仕様
 
 - 建物オブジェクトの構成例 : [建物リレーション / マルチポリゴン構成](doc/building/Relations)
+- [中空部分がある複合ビルディングの書き方](Building)
 
 
 ## 内部資料
