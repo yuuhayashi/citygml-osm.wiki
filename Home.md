@@ -43,7 +43,8 @@ PLATEAUの「3D都市モデル」の"GMLファイル"から、OpenStreetMapへ�
  - [既存POIとのオーバーラップ](Overlap)
 
 ### 建物オブジェクトの構成例
- - 建物オブジェクトの構成例 : [建物リレーション / マルチポリゴン構成](doc/building/Relations)
+ - 建物オブジェクトの構成例 : [建物リレーション](Relations)
+ - 建物オブジェクトの構成例 : [マルチポリゴン構成](multipolygon)
  - [中空部分がある複合ビルディングの書き方](Building)
 
 ### 生成物の例
