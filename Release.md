@@ -1,6 +1,15 @@
 # citygml-osm
 # Release
 
+- 2022-05-01 [v1.4.5-SNAPSHOT](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.5)
+  - [Fixed #79](https://github.com/yuuhayashi/citygml-osm/issues/79) fix #79 : リレーションにbuilding:partのタグを反映させる
+  - [Fixed #77](https://github.com/yuuhayashi/citygml-osm/issues/77) "building=no"対策
+  - [Fixed #74](https://github.com/yuuhayashi/citygml-osm/issues/74) 追い焚き機能
+
+- 2022-04-13 [v1.4.4](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.4)
+  - [Fixed #76](https://github.com/yuuhayashi/citygml-osm/issues/76) 横浜の都市部で1st処理がエラー終了する問題の対策
+  - ドキュメントをWikiページに移動させました。
+
 - 2022-03-17 [v1.4.3](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.3)
   - [Fixed #60](https://github.com/yuuhayashi/citygml-osm/issues/60) 取り壊された建物に重複するデータは対象外にする
   - [Fixed #56](https://github.com/yuuhayashi/citygml-osm/issues/56) `source=*`に`[S|s]urvey`、が含まれる場合は、`source=survey`に変換する
