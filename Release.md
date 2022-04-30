@@ -1,8 +1,8 @@
 # citygml-osm
 # Release
 
-- 2022-05-01 [v1.4.5-SNAPSHOT](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.5)
-  - [Fixed #79](https://github.com/yuuhayashi/citygml-osm/issues/79) fix #79 : リレーションにbuilding:partのタグを反映させる
+- 2022-05-01 [v1.4.5](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.5)
+  - [Fixed #79](https://github.com/yuuhayashi/citygml-osm/issues/79) リレーションにbuilding:partのタグを反映させる
   - [Fixed #77](https://github.com/yuuhayashi/citygml-osm/issues/77) "building=no"対策
   - [Fixed #74](https://github.com/yuuhayashi/citygml-osm/issues/74) 追い焚き機能
 
