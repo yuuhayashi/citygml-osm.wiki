@@ -1,0 +1,48 @@
+@startuml
+node "ローカルPC\nJava実行環境(Java8以降)" as PC {
+
+folder "任意のフォルダ" as any {
+ 
+ folder "01100_sapporo-shi_2020_citygml_3_op" as sapporo {
+  folder "bldg" as before {
+   file 1st.bat
+    file 64412273_bldg_6697_op.gml
+    file 64412273_bldg_6697_op.osm
+    file 64412273_bldg_6697_op.org.osm
+    file 64412273_bldg_6697_op.mrg.osm
+   file 64414302_bldg_6697_op.osm
+    file 64413323_bldg_6697_op.gml
+    file 64413323_bldg_6697_op.osm
+    file 64415210_bldg_6697_op.gml
+  }
+
+  folder "bldg" as after {
+   file "1st.bat" as bat
+   file 64412273_bldg_6697_op.zip {
+    file 64412273_bldg_6697_op.gml
+    file 64412273_bldg_6697_op.osm
+    file 64412273_bldg_6697_op.org.osm
+    file 64412273_bldg_6697_op.mrg.osm
+   }
+   file "64414302_bldg_6697_op.osm" as osm
+   file 64413323_bldg_6697_op.zip {
+    file 64413323_bldg_6697_op.gml
+    file 64413323_bldg_6697_op.osm
+   }
+   file 64415210_bldg_6697_op.zip {
+    file 64415210_bldg_6697_op.gml
+   }
+  }
+
+ file "citygml-osm-jar-with-dependencies.jar" as jar
+  jar -- pack : "pack"
+  before ..> pack
+  pack --> after
+  
+  note right of pack
+   コマンド
+   "java -jar citygml-osm-jar-with-dependencies.jar pack"
+  end note
+ }
+}
+@enduml
