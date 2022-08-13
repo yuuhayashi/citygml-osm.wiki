@@ -1,0 +1,15 @@
+@startuml
+robust "現実" as REAL
+concise "ユーザ" as WU
+
+@0
+WU is 無空
+REAL is 無空
+
+@100
+WU is 待機
+REAL is 処理中
+
+@300
+REAL is 待機
+@enduml

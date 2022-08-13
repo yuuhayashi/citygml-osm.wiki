@@ -1,0 +1,87 @@
+@startuml
+storage 既存データ {
+ map "Area: 161978464" as 161978464 {
+  building => apartments
+  name => 都営大森西三丁目第2アパート
+  source => Bing 2007
+ }
+}
+
+storage 変換結果 {
+ map "Relation: building" as relation {
+  type => building
+  building => yes
+  building:levels => 3
+  building:levels:underground => 1
+  ele => 2.68
+  height => 34.7
+  name => 都営大森西三丁目第2アパート
+  addr:full => 東京都大田区大森西三丁目
+ }
+ note right of relation
+  "building = apartments"に変更
+ end note
+
+ map "Relation: multipolygon" as outline {
+  type => multipolygon
+  building:part => yes
+  building:levels => 3
+  building:levels:underground => 1
+  ele => 2.68
+  height => 34.7
+  start_date => 1977
+  addr:full => 東京都大田区大森西三丁目
+ }
+ note top of outline
+  "name = 都営大森西三丁目第2アパート"を追加
+  "building = apartments"を追加
+  "building:part = yes"を削除
+ end note
+
+ map "Area: outer" as outer {
+ }
+
+ map "Area: inner" as inner1 {
+  ref:MLIT_PLATEAU => 13111-bldg-72601
+ }
+
+ map "Area: inner" as inner2 {
+  ref:MLIT_PLATEAU => 13111-bldg-72601
+ }
+
+ outline o-- outer : role=outer
+ outline o-- inner1 : role=inner
+ outline o-- inner2 : role=inner
+
+ map "Area: 161978464" as part1 {
+  building:part => apartments
+  building:levels => 3
+  building:levels:underground => 1
+  ele => 2.68
+  height => 34.7
+  name => 都営大森西三丁目第2アパート
+  addr:full => 東京都大田区大森西三丁目
+  start_date => 1976
+  ref:MLIT_PLATEAU => 13111-bldg-72601
+  MLIT_PLATEAU:fixme => PLATEAUデータで更新されています
+ }
+ 
+ map "Area: bldg" as part2 {
+  building:part => yes
+  building:levels => 3
+  ele => 3.13
+  height => 30.2
+  addr:full => 東京都大田区大森西三丁目
+  start_date => 1977
+  ref:MLIT_PLATEAU => 13111-bldg-71799
+  MLIT_PLATEAU:fixme => PLATEAUデータで更新されています
+ }
+ 
+ relation o-- outline : role=outline
+ relation o-- part1 : role=part
+ relation o-- part2 : role=part
+}
+
+161978464 ..> part1 : 更新される
+
+@enduml

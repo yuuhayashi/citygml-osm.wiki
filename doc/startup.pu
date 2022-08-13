@@ -59,7 +59,8 @@ node "ローカルPC" as PC {
 	1. アクションが `delete` のPOIが除去されます
 	2. タグ`MLIT_PLATEAU:fixme=delete *` があるPOIのアクションが `delete` になります
 	3. タグ `MLIT_PLATEAU:fixme=*` が除去されます
-	4. 処理結果が ファイル`upload.osm` に書き出されます
+	4. タグ `ref:MLIT_PLATEAU=*` が除去されます
+	5. 処理結果が ファイル`upload.osm` に書き出されます
   end note
 
   file "`upload.osm`" as upload

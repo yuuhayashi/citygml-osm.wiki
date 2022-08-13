@@ -1,0 +1,73 @@
+@startuml
+title 実際の建物状況とOSMオブジェクトとの関係
+
+robust "実際の状況" as REAL
+concise "OSM(理論上)" as OSM
+concise "OSM(建物A)" as OSM1
+concise "OSM(建物B)" as OSM2
+
+@0
+REAL is 無空
+
+@100
+REAL is 工事中
+OSM is 工事中
+
+@150
+OSM1 is 工事中
+
+@300
+REAL is 建物A
+OSM is 建物A
+REAL -> OSM1@+50 : "start"
+
+@350
+OSM1 is 建物A
+
+@500
+REAL is 工事中
+OSM is 工事中
+REAL -> OSM1@+50 : "end"
+
+@550
+OSM1 is 撤去
+
+@600
+REAL is 建物B
+OSM is 建物B
+REAL -> OSM2@+50 : "start"
+
+@650
+OSM1 is {-}
+OSM2 is 建物B
+
+@800
+REAL is 工事中
+OSM is 工事中
+OSM1 is {hidden}
+REAL -> OSM2@+50 : end
+
+@850
+OSM2 is disused
+
+@900
+REAL is 無空
+OSM is 撤去
+note bottom of OSM : "disused","abandoned",\n"demolished"等\n様々な記述方法\nがある
+REAL -> OSM2@+50 : demolished
+
+@950
+OSM2 is 撤去
+
+@1000
+OSM is {-}
+note top of OSM : Lifecycleタグを\n使わずに単に\nオブジェクトを\n削除される\n場合もある
+
+@1050
+OSM2 is {-}
+
+highlight 300 to 500 : 建物A
+highlight 600 to 800 : 建物B
+highlight 900 to 1100 : 撤去済み
+
+@enduml

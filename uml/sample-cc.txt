@@ -1,0 +1,69 @@
+@startuml
+storage 既存データ {
+ map "Area: 755384342" as 755384342 {
+  building => yes
+ }
+ map "Area: 755384349" as 755384349 {
+  building => yes
+ }
+}
+
+storage 変換結果 {
+ map "Relation: building" as relation {
+  type => building
+  addr:full => 東京都大田区大森中一丁目
+  height => 7.1
+  ele => 2.48
+  building => yes
+  building:levels => 3
+  building:levels:underground => 2
+ }
+
+ map "Area: outline" as outline {
+  building => yes
+  building:levels => 3
+  building:levels:underground => 2
+  ele => 2.48
+  height => 7.1
+ }
+
+ map "Area: bldg-59928" as part1 {
+  building:part => yes
+  building:levels => 2
+  building:levels:underground => 2
+  ele => 2.48
+  height => 7.1
+  addr:full => 東京都大田区大森中一丁目
+  ref:MLIT_PLATEAU => 13111-bldg-59928
+  MLIT_PLATEAU:fixme => PLATEAUデータで更新されています
+ }
+ 
+ map "Area: bldg-599955" as part2 {
+  building:part => yes
+  building:levels => 3
+  building:levels:underground => 1
+  ele => 2.53
+  height => 5.5
+  addr:full => 東京都大田区大森中一丁目
+  ref:MLIT_PLATEAU => 13111-bldg-599955
+ }
+ 
+ map "Area: bldg-59680" as part3 {
+  building:part => yes
+  ele => 2.54
+  height => 6.8
+  addr:full => 東京都大田区大森中一丁目
+  ref:MLIT_PLATEAU => 13111-bldg-59680
+  MLIT_PLATEAU:fixme => PLATEAUデータで更新されています
+ }
+
+ relation o-- outline : role=outline
+ relation o-- part1 : role=part
+ relation o-- part2 : role=part
+ relation o-- part3 : role=part
+}
+
+755384342 ..> part1 : 更新される
+755384349 ..> part3 : 更新される
+
+@enduml

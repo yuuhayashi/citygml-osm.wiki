@@ -1,0 +1,57 @@
+@startuml
+storage 既存データ {
+ map "Area: A1" as A1 {
+  building => yes
+ }
+ map "Area: A2" as A2 {
+  building => yes
+ }
+ map "Area: A3" as A3 {
+  building => yes
+ }
+}
+
+storage 変換結果 {
+ map "Relation: multipolygon" as outline {
+  type => multipolygon
+  building => yes
+  ele => 2.51
+  height => 16.9
+  start_date => 1976
+  addr:full => 東京都大田区大森西五丁目
+ }
+
+ map "Area: outer" as outer {
+  ref:MLIT_PLATEAU => 13111-bldg-61384
+  MLIT_PLATEAU:fixme => PLATEAUデータで更新されています
+ }
+
+ map "Area: inner" as inner1 {
+  ref:MLIT_PLATEAU => 13111-bldg-61384
+ }
+
+ outline o-- outer : role=outer
+ outline o-- inner1 : role=inner
+
+ map "Area: A2" as A2 {
+  building => yes
+ }
+ map "Area: A3" as A3 {
+  building => yes
+ }
+
+ map "Area: A2" as A2b {
+  building => yes
+  MLIT_PLATEAU:fixme => delete
+ }
+ map "Area: A3" as A3b {
+  building => yes
+  MLIT_PLATEAU:fixme => delete
+ }
+}
+
+A1 ..> outer : 更新される
+A2 ..> A2b : DELETE
+A3 ..> A3b : DELETE
+
+@enduml

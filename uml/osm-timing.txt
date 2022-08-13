@@ -1,0 +1,91 @@
+@startuml
+title OSM最終編集日時と現状との関係
+
+robust "実際の状況" as REAL
+concise "PLATEAU" as PLATEAU
+
+concise "(ア).OSM(建物A:工事中)" as OSM1a
+concise "(イ).OSM(建物A)" as OSM1b
+concise "(ウ).OSM(建物A:撤去済)" as OSM1c
+concise "(エ).OSM(建物A:削除)" as OSM1
+concise "(オ).OSM(建物B:工事中)" as OSM2a
+concise "(カ).OSM(建物B)" as OSM2b
+concise "(キ).OSM(建物B:退去)" as OSM2c
+concise "(ク).OSM(建物B:撤去済)" as OSM2d
+concise "(ケ).OSM(建物B:削除)" as OSM2e
+
+@0
+REAL is 無空
+PLATEAU is {hidden}
+
+@100
+REAL is 工事中
+
+@150
+OSM1a is 工事中
+OSM1b is 工事中
+OSM1c is 工事中
+OSM1 is 工事中
+
+@300
+REAL is 建物A
+PLATEAU is 建物A
+
+@350
+OSM1b is 建物A
+OSM1c is 建物A
+OSM1 is 建物A
+
+@400
+PLATEAU -> REAL : (想) surveyYear=400
+
+@500
+REAL is 工事中
+
+@550
+OSM1c is 撤去
+OSM1 is {-}
+OSM2a is 工事中
+OSM2b is 工事中
+OSM2c is 工事中
+OSM2d is 工事中
+OSM2e is 工事中
+
+@600
+REAL is 建物B
+PLATEAU is 建物B
+
+@650
+OSM1 is {-}
+OSM2b is 建物B
+OSM2c is 建物B
+OSM2d is 建物B
+OSM2e is 建物B
+
+@700
+PLATEAU -> REAL : (想) 最終編集日
+
+@800
+REAL is 工事中
+
+@850
+OSM2c is disused
+OSM2d is disused
+OSM2e is disused
+
+@900
+REAL is 無空
+
+@950
+OSM2d is 撤去
+OSM2e is {-}
+
+@1000
+PLATEAU -> REAL : (想) 今日現在
+
+
+highlight 300 to 500 : 建物A
+highlight 600 to 800 : 建物B
+highlight 900 to 1100 : 撤去済み
+
+@enduml

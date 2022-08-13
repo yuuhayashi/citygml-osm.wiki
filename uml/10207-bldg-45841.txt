@@ -1,0 +1,53 @@
+@startuml
+storage 既存データ {
+ map "Area: 510741270" as 510741270 {
+  building => yes
+  leisure => adult_gaming_centre
+ }
+}
+
+storage 変換結果 {
+ map "Relation: building" as relation {
+  type => building
+  building => yes
+  ele => 18.7
+  height => 9.7
+ }
+ note right of relation
+  "building = retail"に変更
+  "leisure = adult_gaming_centre"を追加
+ end note
+
+ map "Area: outline" as outline {
+  building => retail
+  ele => 18.7
+  height => 9.7
+ }
+ note top of outline
+  "leisure = adult_gaming_centre"を追加
+ end note
+
+ map "Area: 510741270" as part1 {
+  building:part => retail
+  ele => 18.7
+  height => 9.7
+  leisure => adult_gaming_centre
+  ref:MLIT_PLATEAU => 10207-bldg-45841
+  MLIT_PLATEAU:fixme => PLATEAUデータで更新されています
+ }
+ 
+ map "Area: 510741270" as part2 {
+  building:part => yes
+  ele => 19.4
+  height => 4.9
+  ref:MLIT_PLATEAU => 10207-bldg-63561
+ }
+ 
+ relation o-- outline : role=outline
+ relation o-- part1 : role=part
+ relation o-- part2 : role=part
+}
+
+510741270 ..> part1 : 更新される
+
+@enduml
