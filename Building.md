@@ -1,6 +1,6 @@
 # 中空部分を持つ建物の書き方
 
-![例題](images/buildingPart1.png)
+![例題](doc/building/images/buildingPart1.png)
 
 - 「A」「B」「C」「D」の４つの建物部位で構成される建物
 - 「a~」は、「A」の中空部分
