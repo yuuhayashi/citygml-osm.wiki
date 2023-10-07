@@ -71,19 +71,34 @@ JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認
 
 ## Step 4 : OpenStreetMapへアップロード
 
-- (1) コマンドターミナルから`uploader.sh`または`uploader.bat`を実行してください。<br/>「`upload.osm`」ファイルが生成されます。
+- (1) コマンドターミナルから下記のコマンドを実行してください。<br/>「`upload.osm`」ファイルが生成されます。
 
 ```:uploader.sh
   $ cd (解凍先フォルダ)
   $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 4th
 ```
 
-- (9) JOSMを起動して、「`upload.osm`」ファイルをJOSMにドロップしてください。
+- (2) JOSMを起動して、「`upload.osm`」ファイルをJOSMにドロップしてください。
   - 生成された`upload.osm`は、JOSMで開くことで、OpenStreetMapへアップロードすることができます。
 
-- (10) レイヤ「`upload.osm`」を"アップロード"してください。
-  - アップロード実行前に、妥当性検証などを行って最終調整を行ってからアップロードしてください。
+- (3) JOSMで、「妥当性検査」を実施してエラーやワーニングが出ないことを確認してください。
+  - もし、エラーが発生した場合は、通常の編集通りに修正してください。
+  - どうしてもエラーが解消しない場合は 問題の箇所をJOSMから削除してください。
+
+- (4) レイヤ「`upload.osm`」を"アップロード"してください。
   
+![スクリーンショット 2023-10-07 18 25 01](https://github.com/yuuhayashi/citygml-osm/assets/4383607/789f2692-6f49-4a56-bee4-5380dfc59aa1)
+  - (4-1) 概略コメントを入力。この例では「PLATEAUでーたを参考に建物を編集」と入力しています。
+  - (4-2) データソースの記入。この例では既存建物状態を確認するために参考にした `OpenStreetMap Carto (Standard)` と航空写真`Mapbox Satelite` とPLATEAUデータの形状と内容の参照として `MLIT_PLATEAU` を記載しています。
+
+
+## Step 5 : 「変更セット」の確認と作業報告
+
+- (1) アップロードを行ったら「変更セット」を確認してください。
+
+
+------
+
 ## Tools : "pack"機能
 
 - 「`*.gml`」ファイルから生成されたファイルをGMLファイル単位にまとめた「ZIPファイル(`*.zip`)」に変換する機能。「[PACKコマンド](Pack.md)」
