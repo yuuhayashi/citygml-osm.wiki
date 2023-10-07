@@ -11,6 +11,12 @@
 - (1) [GitHub-Release](https://github.com/yuuhayashi/citygml-osm/releases) から 'citygml-osm-1.3.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます
   - [GitHub](https://github.com/yuuhayashi/citygml-osm)の右側にある「[Release](https://github.com/yuuhayashi/citygml-osm/releases)」欄から最新'Latest'版をダウンロードしてください
 
+
+## Step ２ : 「task-bldg」からOSMデータをダウンロードする
+
+- (１) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集者登録」を行ってください。
+  - 「編集者登録」の手順は [PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#2-%E6%8B%85%E5%BD%93%E3%81%99%E3%82%8B%E5%9C%B0%E5%8C%BA%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) を参照
+
 - (2) [オープンデータ公開サイト](https://www.geospatial.jp/ckan/dataset/plateau)から「3D都市データ」をダウンロードする
   - 「3D都市データ」（地域を選択）→「CityGML」→ ダウンロード
 
