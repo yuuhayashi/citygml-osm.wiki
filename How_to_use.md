@@ -91,8 +91,25 @@ JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認
   - (4-1) 概略コメントを入力。この例では「PLATEAUでーたを参考に建物を編集」と入力しています。
   - (4-2) データソースの記入。この例では既存建物状態を確認するために参考にした `OpenStreetMap Carto (Standard)` と航空写真`Mapbox Satelite` とPLATEAUデータの形状と内容の参照として `MLIT_PLATEAU` を記載しています。
 
+### (4-3) アップロード時に競合が発生した場合の解決方法
 
-## Step 5 : 「変更セット」の確認と作業報告
+- アップロードを実行すると、下記のようなエラーが発生する場合があります。
+
+![nodeFaile](https://github.com/yuuhayashi/citygml-osm/assets/4383607/55bc7dda-188b-4c7c-9fc7-f0c300e7aca0)
+
+  - (4-3-1)「競合の解決の準備」ボタンを押してください。
+
+  - (4-3-2) JOSMメニュー→ [ファイル] → [データを更新] を選択。データのダウンロードが行われ競合が検出されます。
+![kyougou2](https://github.com/yuuhayashi/citygml-osm/assets/4383607/eea451e3-8ae4-493f-81f6-cd669fc5bb11)
+
+  - (4-3-3) 競合パネルの項目を選択して「解決」ボタンをクリック
+![2](https://github.com/yuuhayashi/citygml-osm/assets/4383607/812e495d-e828-4614-a387-e08a3d9e3055)
+
+  - (4-3-4) 自分の編集を結合したバージョンに適合させて 「解決を適用」ボタンを押します。これを競合パネルに表示された分だけ繰り返します。
+![kaiketu](https://github.com/yuuhayashi/citygml-osm/assets/4383607/b02d3126-4494-4308-b981-2eab930e883e)
+
+## S
+tep 5 : 「変更セット」の確認と作業報告
 
 - (1) アップロードを行ったら「変更セット」を確認してください。
 
