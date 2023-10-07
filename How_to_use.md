@@ -14,6 +14,8 @@
 
 ## Step ２ : 「task-bldg」からOSMデータをダウンロードする
 
+![task-bldg-top](https://github.com/yuuhayashi/citygml-osm/assets/4383607/94aeb0ad-a9e7-4bc8-a028-77bd1833cda6)
+
 - (１) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集者登録」を行ってください。
   - 「編集者登録」の手順は [PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#2-%E6%8B%85%E5%BD%93%E3%81%99%E3%82%8B%E5%9C%B0%E5%8C%BA%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) を参照
 
