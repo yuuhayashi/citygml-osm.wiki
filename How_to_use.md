@@ -8,7 +8,7 @@
 
 ![startup.pu](doc/startup.png)
 
-- (1) [GitHub-Release](https://github.com/yuuhayashi/citygml-osm/releases) から 'citygml-osm-1.3.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます
+- (1) [GitHub-Release](https://github.com/yuuhayashi/citygml-osm/releases) から 'citygml-osm-x.x.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます。
   - [GitHub](https://github.com/yuuhayashi/citygml-osm)の右側にある「[Release](https://github.com/yuuhayashi/citygml-osm/releases)」欄から最新'Latest'版をダウンロードしてください
 
 
@@ -71,57 +71,67 @@ JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認
 
 ## Step 4 : OpenStreetMapへアップロード
 
-- (1) コマンドターミナルから下記のコマンドを実行してください。<br/>「`upload.osm`」ファイルが生成されます。
+### (4-1) コマンドターミナルから下記のコマンドを実行してください。<br/>「`upload.osm`」ファイルが生成されます。
 
 ```:uploader.sh
   $ cd (解凍先フォルダ)
   $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 4th
 ```
 
-- (2) JOSMを起動して、「`upload.osm`」ファイルをJOSMにドロップしてください。
+### (4-2) JOSMを起動して、「`upload.osm`」ファイルをJOSMにドロップしてください。
   - 生成された`upload.osm`は、JOSMで開くことで、OpenStreetMapへアップロードすることができます。
 
-- (3) JOSMで、「妥当性検査」を実施してエラーやワーニングが出ないことを確認してください。
+### (4-3) JOSMで、「妥当性検査」を実施してエラーやワーニングが出ないことを確認してください。
   - もし、エラーが発生した場合は、通常の編集通りに修正してください。
   - どうしてもエラーが解消しない場合は 問題の箇所をJOSMから削除してください。
 
-- (4) レイヤ「`upload.osm`」を"アップロード"してください。
+### (4-4) レイヤ「`upload.osm`」を"アップロード"してください。
   
 ![スクリーンショット 2023-10-07 18 25 01](https://github.com/yuuhayashi/citygml-osm/assets/4383607/789f2692-6f49-4a56-bee4-5380dfc59aa1)
-  - (4-1) 概略コメントを入力。この例では「PLATEAUでーたを参考に建物を編集」と入力しています。
-  - (4-2) データソースの記入。この例では既存建物状態を確認するために参考にした `OpenStreetMap Carto (Standard)` と航空写真`Mapbox Satelite` とPLATEAUデータの形状と内容の参照として `MLIT_PLATEAU` を記載しています。
+- (4-4-1) 概略コメントを入力。この例では「PLATEAUでーたを参考に建物を編集」と入力しています。
+- (4-4-2) データソースの記入。この例では既存建物状態を確認するために参考にした `OpenStreetMap Carto (Standard)` と航空写真`Mapbox Satelite` とPLATEAUデータの形状と内容の参照として `MLIT_PLATEAU` を記載しています。
 
-### (4-４) データアップロード時に起きる「不審なデータ」の対策
+### (4-5) データアップロード時に起きる「不審なデータ」の対策
+- レイヤ「`upload.osm`」をアップロードすると、下記のような妥当性検証エラーが発生する場合があります。
+
   ![スクリーンショット 2023-10-08 8 00 43](https://github.com/yuuhayashi/task-bldg/assets/4383607/6578cce5-ad36-430d-a0d1-f9d1ace23372)
 
-　　- [amenityの中にamenityがある、shopの中にshopがある](https://github.com/yuuhayashi/task-bldg/issues/17)
+#### (4-5-1)「amenityの中にamenityがある、shopの中にshopがある」
 
-### (4-3) アップロード時に競合が発生した場合の解決方法
+- 建物POIの`amenity=*`タグを削除する [詳細はIssue#17参照](https://github.com/yuuhayashi/task-bldg/issues/17)
 
-- アップロードを実行すると、下記のようなエラーが発生する場合があります。
+- 建物POIの`shop=*`タグを削除する [詳細はIssue#17参照](https://github.com/yuuhayashi/task-bldg/issues/17)
+
+#### (4-5-2)「リレーションメンバーのロールがプリセットBuildingのテンプレートの式'building=*'に含まれていません。」
+
+- `outline`メンバーのPOIを`building:part=yes`から`building=yes`に変更 [詳細はIssue#119参照](https://github.com/yuuhayashi/task-bldg/issues/119)
+
+### (4-6) アップロード時に競合が発生した場合の解決方法
+
+- レイヤ「`upload.osm`」をアップロードすると、下記のような競合エラーが発生する場合があります。
 
   ![nodeFaile](https://github.com/yuuhayashi/citygml-osm/assets/4383607/55bc7dda-188b-4c7c-9fc7-f0c300e7aca0)
 
-  - (4-3-1)「競合の解決の準備」ボタンを押してください。
+  - (4-6-1)「競合の解決の準備」ボタンを押してください。
 
-  - (4-3-2) JOSMメニュー→ [ファイル] → [データを更新] を選択。データのダウンロードが行われ競合が検出されます。
+  - (4-6-2) JOSMメニュー→ [ファイル] → [データを更新] を選択。データのダウンロードが行われ競合が検出されます。
 
     ![競合が検出されました](https://github.com/yuuhayashi/citygml-osm/assets/4383607/8708aa79-501e-475c-a91a-e67ad2f39bd4)
 
-  - (4-3-3) 競合パネルの項目を選択して「解決」ボタンをクリック
+  - (4-6-3) 競合パネルの項目を選択して「解決」ボタンをクリック
 
     ![2件が未解決です](https://github.com/yuuhayashi/citygml-osm/assets/4383607/812e495d-e828-4614-a387-e08a3d9e3055)
 
-  - (4-3-4) 自分の編集を結合したバージョンに適合させて 「解決を適用」ボタンを押します。これを競合パネルに表示された分だけ繰り返します。
+  - (4-6-4) '''自分の編集を結合したバージョンに適合'''させて 「解決を適用」ボタンを押します。これを競合パネルに表示された分だけ繰り返します。
 
     ![解決を適用](https://github.com/yuuhayashi/citygml-osm/assets/4383607/b02d3126-4494-4308-b981-2eab930e883e)
 
 
 ## Step 5 : 「変更セット」の確認と作業報告
 
-- (1) アップロードを行ったら「変更セット」を確認してください。
+### (5-1) アップロードを行ったら「変更セット」を確認してください。
 
-### 「変更セット」の調べ方
+#### 「変更セット」の調べ方
 
 １． 直前に更新したオブジェクトを選択する。
 
@@ -134,7 +144,7 @@ JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認
 ![スクリーンショット 2023-10-07 15 19 36](https://github.com/yuuhayashi/task-bldg/assets/4383607/220c75ab-b5e2-4404-9644-154c04cee98c)
 
 
-- (2) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集(OK)」を行ってください。
+### (5-2) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集(OK)」を行ってください。
   - 「編集(OK/NG)」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#5-%E7%B7%A8%E9%9B%86%E5%AE%8C%E4%BA%86%E3%81%AE%E7%99%BB%E9%8C%B2%E3%82%92%E8%A1%8C%E3%81%86)」 を参照
 
 
