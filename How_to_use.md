@@ -104,7 +104,23 @@ JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認
 
 #### (4-5-2)「リレーションメンバーのロールがプリセットBuildingのテンプレートの式'building=*'に含まれていません。」
 
-- `outline`メンバーのPOIを`building:part=yes`から`building=yes`に変更 [詳細はIssue#119参照](https://github.com/yuuhayashi/task-bldg/issues/119)
+- `outline`メンバーのPOIを`building:part=yes`から`building=yes`に変更 [詳細はIssue#119参照](https://github.com/yuuhayashi/citygml-osm/issues/119)
+
+#### (4-5-3) 「自身で交差するウェイ」
+
+- 重複、交差している部分を手動で修正してください。 [詳細はIssue#102参照](https://github.com/yuuhayashi/task-bldg/issues/102)
+
+#### (4-5-4) 「ウェイが同じ区間を二度含んでいる」
+
+- 手作業で不要なウェイを削除してください。 [詳細はIssue#103参照](https://github.com/yuuhayashi/task-bldg/issues/103)
+
+#### (4-5-5) 「混合タイプの重複ノード」
+
+- 建物が「点」でくっついているものは建物を分離させる。「線」で接しているものは接したライン上のノードを「ノードの結合」を行ってください。 [詳細はIssue#101参照](https://github.com/yuuhayashi/task-bldg/issues/101)
+
+#### (4-5-6) 「重なった建物」
+
+- 建物が「点」でくっついているものは建物を分離させる。「線」で接しているものは接したライン上のノードを「ノードの結合」を行ってください。 [詳細はIssue#98参照](https://github.com/yuuhayashi/task-bldg/issues/98)
 
 ### (4-6) アップロード時に競合が発生した場合の解決方法
 
