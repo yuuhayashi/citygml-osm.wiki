@@ -34,9 +34,18 @@ java -version
 
 ## Step ２ : GMLからOSMへの変換
 
+### 2-1 "OSMファイル"を生成
+
 PLATEAUの「3D都市モデル」の"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成します。
 
 ![startup.pu](doc/startup.png)
+
+「citygml-osm」をインストールしたフォルダに、PLATEAUの「3D都市モデル」からダウンロードした"GMLファイル"を配置し、下記のコマンドを実行するとOpenStreetMapの形式に変換した"OSMファイル"を生成します。
+ただし、変換された"OSMファイル"は次項の「task-bldg」のサイトで配信されていますので、この処理を実行する必要はありません。
+```
+java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 1st
+```
+
 
 ### 「task-bldg」からOSMデータをダウンロードする
 
