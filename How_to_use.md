@@ -2,17 +2,43 @@
 
 # 使い方
 
-## Step 1 : GMLからOSMへの変換
+## Step 1 : インストール
 
-第一段階ではPLATEAUの「3D都市モデル」の"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成します。
+### 1-1 Java実行環境のインストール
+
+1. すでにJavaの実行環境がインストールされているかどうかを確認してください。コマンドターミナルで下記のコマンドを入力すると、既存のJava実行環境のバージョンが表示されます。
+```
+java -version
+```
+
+![PowerShell 7 (x64) 2023_11_04 20_28_03](https://github.com/yuuhayashi/citygml-osm/assets/4383607/2b156ca5-c7df-41ff-818d-70f0501d11dd)
+
+この例では「Java 11」がインストール済みとなっています。
+
+「citygml-osm」では、「Java 11」または「Java 17」が必要です。「Java 8」の場合は「Java 11」または「Java 17」にアップグレードしてください。
+下記のサイトから「Java 17」を取得してインストールしてください。
+
+- [Azul Java17 Download](https://www.azul.com/downloads/?version=java-17-lts&package=jdk-fx#zulu)
+
+### 1-2 JOSMのインストール
+
+「JOSM」がインストールされていない場合は、下記のサイトからインストールしてください。
+
+- [JOSM wiki](https://josm.openstreetmap.de/)
+
+### 1-3 「citygml-osm」のインストール
+
+- 「GitHubの[citygml-osm Release](https://github.com/yuuhayashi/citygml-osm/releases)」 から 最新の'citygml-osm-x.x.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます。
+  - [GitHub](https://github.com/yuuhayashi/citygml-osm)の右側にある「[Release](https://github.com/yuuhayashi/citygml-osm/releases)」欄から最新'Latest'版をダウンロードしてください。
+
+
+## Step ２ : GMLからOSMへの変換
+
+PLATEAUの「3D都市モデル」の"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成します。
 
 ![startup.pu](doc/startup.png)
 
-- (1) [GitHub-Release](https://github.com/yuuhayashi/citygml-osm/releases) から 'citygml-osm-x.x.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます。
-  - [GitHub](https://github.com/yuuhayashi/citygml-osm)の右側にある「[Release](https://github.com/yuuhayashi/citygml-osm/releases)」欄から最新'Latest'版をダウンロードしてください
-
-
-## Step ２ : 「task-bldg」からOSMデータをダウンロードする
+### 「task-bldg」からOSMデータをダウンロードする
 
 ![task-bldg-top](https://github.com/yuuhayashi/citygml-osm/assets/4383607/94aeb0ad-a9e7-4bc8-a028-77bd1833cda6)
 
