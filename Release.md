@@ -1,6 +1,27 @@
 # citygml-osm
 # Release
 
+- [v1.4.14](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.14)
+  - fix #119 妥当性検証エラー：「リレーションメンバーのロールがプリセットBuildingのテンプレートの式'building=*'に含まれていません。」の解決
+
+- [v1.4.13](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.13)
+  - fix #117 「建物コード」の記入
+
+- [v1.4.12](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.12)
+  - fix #117 「建物コード」の記入
+  - fix #115 既存ノードの処理
+
+- [v1.4.11](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.11)
+  - fix #117 「建物コード」の記入
+  - fix #115 既存ノードの処理
+
+- [v1.4.10](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.10)
+  - fix fix #93 addr:fullタグの変換削除
+  - fix #89
+
+- [v1.4.9](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.9)
+  - fix #88 : データ配信用のGeojsonファイルを "pack"実行時に生成する機能を追加しました。
+
 - [v1.4.8](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.8)
   - fix #86 : ツール "pack"にGeojson作成機能を追加
   - fix #87 : ツール"unpack"機能
