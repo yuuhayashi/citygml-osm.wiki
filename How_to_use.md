@@ -46,40 +46,36 @@ PLATEAUの「3D都市モデル」の"GMLファイル"をOpenStreetMapの形式�
 java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 1st
 ```
 
+### 2-2 「task-bldg」からOSMデータをダウンロードする
 
-### 「task-bldg」からOSMデータをダウンロードする
+「task-bldg」のサイトでは、PLATEAUの「3D都市モデル」にある"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成したものを配信しております。
 
 ![task-bldg-top](https://github.com/yuuhayashi/citygml-osm/assets/4383607/94aeb0ad-a9e7-4bc8-a028-77bd1833cda6)
 
-- (１) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集者登録」を行ってください。
-  - 「編集者登録」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#2-%E6%8B%85%E5%BD%93%E3%81%99%E3%82%8B%E5%9C%B0%E5%8C%BA%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)」 を参照
-
-- (2) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) から「OSM形式に変換済みの3D都市データ」をダウンロードする
+- (1) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) から「OSM形式に変換済みの3D都市データ」をダウンロードする
   - 「ダウンロード」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#%EF%BC%91-plateau%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B)」 を参照
 
-- (3) ダウンロードしたZIPファイルを'任意のフォルダ'に解凍してください。
+- (2) ダウンロードしたZIPファイルを「citygml-osm」をインストールしたフォルダに解凍してください。
   - このZIPを解凍すると 「OSM形式に変換済みの3D都市データ `*.osm`」が得られます。
-  - このフォルダに Step1 で取得した `citygml-osm-jar-with-dependencies.jar` と `conversion.json` を配置します。
 ![スクリーンショット 2023-10-07 16 16 39](https://github.com/yuuhayashi/citygml-osm/assets/4383607/dff9b4f4-6536-4bff-85cb-35ca7c017ae5)
 
-- (4) コマンドターミナルから (3)のフォルダに移動して 下記のコマンドを実行します。
-
+- (3) コマンドターミナルから (2)のフォルダに移動して,下記のコマンドを実行します。
+  - 「2nd.bat」または「2nd.sh」を起動することでも起動できます。
 ```
   $ cd (解凍先フォルダ)
   $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 2nd
 ```
 ![スクリーンショット 2023-10-07 16 20 18](https://github.com/yuuhayashi/citygml-osm/assets/4383607/302f254b-18bd-44fc-95c2-2c7f8fd31d00)
+  - 「`*.org.osm`」ファイル(OSMデータベース内の建物データ)が生成されます。
 
-- 「`*.org.osm`」ファイル(OSMデータベース内の建物データ)が生成されます。
-
-- 同様にして 下記のコマンドを実行します。
-
+- (4) 同様にして 下記のコマンドを実行します。
+  - 「3rd.bat」または「3rd.sh」を起動することでも起動できます。
 ```
   $ cd (解凍先フォルダ)
-  $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar ３rd
+  $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 3rd
 ```
 
-- 「`*.mrg.osm`」ファイル(既存建物データとPLATEAUデータとの競合チェック済みデータ)が生成されます。
+  - 「`*.mrg.osm`」ファイル(既存建物データとPLATEAUデータとの競合チェック済みデータ)が生成されます。
 
 
 ## Step ３ : 変換されたPOIの確認
