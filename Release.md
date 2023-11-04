@@ -1,6 +1,16 @@
 # citygml-osm
 # Release
 
+- [v1.4.8](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.8)
+  - fix #86 : ツール "pack"にGeojson作成機能を追加
+  - fix #87 : ツール"unpack"機能
+
+- [v1.4.7](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.7)
+  - fix #81 : ZIPにまとめたファイルは削除する
+  - fix #82 : 追い焚き機能 2nd
+  - fix #83 : 追い焚き機能 3rd
+  - fix #84 : Camel Cache の設定
+
 - 2022-05-01 [v1.4.5](https://github.com/yuuhayashi/citygml-osm/releases/tag/v1.4.5)
   - [Fixed #79](https://github.com/yuuhayashi/citygml-osm/issues/79) リレーションにbuilding:partのタグを反映させる
   - [Fixed #77](https://github.com/yuuhayashi/citygml-osm/issues/77) "building=no"対策
