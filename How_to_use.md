@@ -207,8 +207,14 @@ JOSMで、「妥当性検査」を実施してエラーやワーニングが出�
 
   <img width="600" src="https://github.com/yuuhayashi/task-bldg/assets/4383607/220c75ab-b5e2-4404-9644-154c04cee98c">
 
-### 5-2 [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集(OK)」を行ってください。
-  - 「編集(OK/NG)」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#5-%E7%B7%A8%E9%9B%86%E5%AE%8C%E4%BA%86%E3%81%AE%E7%99%BB%E9%8C%B2%E3%82%92%E8%A1%8C%E3%81%86)」 を参照してください。
+### 5-2 「編集完了」報告
+
+[PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) で、編集対象の地域に「編集完了」の登録を行ってください。
+
+|<img width="600" alt="task-bldg-top" src="https://user-images.githubusercontent.com/4383607/280499457-ac958664-8552-42b4-a33d-0082b505de69.png">|
+|:-:|
+
+  - 「編集完了」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#5-%E7%B7%A8%E9%9B%86%E5%AE%8C%E4%BA%86%E3%81%AE%E7%99%BB%E9%8C%B2%E3%82%92%E8%A1%8C%E3%81%86)」 を参照してください。
 
 
 ------
