@@ -189,7 +189,7 @@ JOSMで、「妥当性検査」を実施してエラーやワーニングが出�
 
   - 4. '''自分の編集を結合したバージョンに適合'''させて 「解決を適用」ボタンを押します。これを競合パネルに表示された分だけ繰り返します。
 
-    <img width="600" alt="解決を適用" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/b02d3126-4494-4308-b981-2eab930e883e">
+    <img width="720" alt="解決を適用" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/b02d3126-4494-4308-b981-2eab930e883e">
 
 
 ## Step 5 : 「変更セット」の確認と作業報告
@@ -200,7 +200,8 @@ JOSMで、「妥当性検査」を実施してエラーやワーニングが出�
 
   1. 直前に更新したオブジェクトを選択する。
   2. JOSMメニューの「表示」ー「詳細な情報」を選択する。
-　![スクリーンショット 2023-10-07 15 14 25](https://github.com/yuuhayashi/task-bldg/assets/4383607/559d2621-7133-4cb2-9f29-9983031b38a8)
+
+  <img width="720" alt="5-1 変更セット" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/559d2621-7133-4cb2-9f29-9983031b38a8">
 
   3. 「変更セット」が表示されます。
 
