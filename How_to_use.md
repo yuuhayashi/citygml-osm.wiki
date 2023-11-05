@@ -108,7 +108,8 @@ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 1st
 (4) 不要な（アップロードしたくない）POIを削除したら、レイヤ「`*.mrg.osm`」を『名前をつけて保存』してください。保存ファイル名は「`checked.osm`」とします。
   - 保存ファイル名は「`checked.osm`」固定です。
   - 「`checked.osm`」や「`*.mrg.osm`」は、そのままではOSMにアップロードすることはできません（できるけど既存データを壊してしまいます）。
-![スクリーンショット 2023-10-07 17 58 16](https://github.com/yuuhayashi/citygml-osm/assets/4383607/2498f668-8233-487e-b2c5-15d259ef992f)
+
+<img width="720" alt="JOSM" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/2498f668-8233-487e-b2c5-15d259ef992f">
 
 ## Step 4 : OpenStreetMapへアップロード
 
@@ -159,8 +160,9 @@ JOSMで、「妥当性検査」を実施してエラーやワーニングが出�
 ### 4-3 アップロード実施
 
 レイヤ「`upload.osm`」を"アップロード"してください。
-  
-![スクリーンショット 2023-10-07 18 25 01](https://github.com/yuuhayashi/citygml-osm/assets/4383607/789f2692-6f49-4a56-bee4-5380dfc59aa1)
+
+<img width="600" alt="JOSM" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/789f2692-6f49-4a56-bee4-5380dfc59aa1">
+
 - (1) 概略コメントを入力。この例では「PLATEAUでーたを参考に建物を編集」と入力しています。
 - (2) データソースの記入。この例では既存建物状態を確認するために参考にした `OpenStreetMap Carto (Standard)` と航空写真`Mapbox Satelite` とPLATEAUデータの形状と内容の参照として `MLIT_PLATEAU` を記載しています。
 
@@ -187,7 +189,7 @@ JOSMで、「妥当性検査」を実施してエラーやワーニングが出�
 
   - 4. '''自分の編集を結合したバージョンに適合'''させて 「解決を適用」ボタンを押します。これを競合パネルに表示された分だけ繰り返します。
 
-    ![解決を適用](https://github.com/yuuhayashi/citygml-osm/assets/4383607/b02d3126-4494-4308-b981-2eab930e883e)
+    <img width="600" alt="解決を適用" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/b02d3126-4494-4308-b981-2eab930e883e">
 
 
 ## Step 5 : 「変更セット」の確認と作業報告
