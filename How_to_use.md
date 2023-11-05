@@ -29,7 +29,8 @@ java -version
 ### 1-3 「citygml-osm」のインストール
 
 - 「GitHubの[citygml-osm Release](https://github.com/yuuhayashi/citygml-osm/releases)」 から 最新の'citygml-osm-x.x.x.zip' をダウンロードして、'任意のフォルダ'に解凍する<br/> `citygml-osm-jar-with-dependencies.jar` と `conversion.json` が解凍されます。
-![MINGW64__c_Users_hayas_Downloads_citygml-osm 2023_11_04 21_49_08](https://github.com/yuuhayashi/citygml-osm/assets/4383607/b6ac8fc8-78b7-4523-9d44-19232bb68998)
+
+<img width="720" alt="Downloads" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/b6ac8fc8-78b7-4523-9d44-19232bb68998">
 
 
 ## Step ２ : GMLからOSMへの変換
