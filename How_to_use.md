@@ -1,6 +1,4 @@
-# citygml-osm
-
-# 使い方
+# 「citygml-osm」を使った openStreetMap の編集方法
 
 ## Step 1 : インストール
 
@@ -39,7 +37,7 @@ java -version
 
 PLATEAUの「3D都市モデル」の"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成します。
 
-<img width="720" alt="作業フロー" src="doc/startup.png">
+<img width="600" alt="作業フロー" src="doc/startup.png">
 
 「citygml-osm」をインストールしたフォルダに、PLATEAUの「3D都市モデル」からダウンロードした"GMLファイル"を配置し、下記のコマンドを実行するとOpenStreetMapの形式に変換した"OSMファイル"を生成します。
 ただし、変換された"OSMファイル"は次項の「task-bldg」のサイトで配信されていますので、この処理を実行する必要はありません。
@@ -52,26 +50,32 @@ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 1st
 
 「task-bldg」のサイトでは、PLATEAUの「3D都市モデル」にある"GMLファイル"をOpenStreetMapの形式に変換した"OSMファイル"を生成したものを配信しております。
 
-![task-bldg-top](https://github.com/yuuhayashi/citygml-osm/assets/4383607/94aeb0ad-a9e7-4bc8-a028-77bd1833cda6)
+|<img width="720" alt="task-bldg-top" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/94aeb0ad-a9e7-4bc8-a028-77bd1833cda6">|
+|:-:|
 
 - (1) [PLATEAUタスク管理サイト](http://surveyor.mydns.jp/task-bldg/) から「OSM形式に変換済みの3D都市データ」をダウンロードする
-  - 「ダウンロード」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#%EF%BC%91-plateau%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B)」 を参照
+  - 「ダウンロード」の手順は 「[PLATEAUタスク管理サイト HowTo](https://github.com/yuuhayashi/task-bldg/wiki/HowToUse#%EF%BC%91-plateau%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E3%81%99%E3%82%8B)」 を参照してください。
 
 - (2) ダウンロードしたZIPファイルを「citygml-osm」をインストールしたフォルダに解凍してください。
   - このZIPを解凍すると 「OSM形式に変換済みの3D都市データ `*.osm`」が得られます。
-![スクリーンショット 2023-10-07 16 16 39](https://github.com/yuuhayashi/citygml-osm/assets/4383607/dff9b4f4-6536-4bff-85cb-35ca7c017ae5)
+
+<img width="720" alt="faile list" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/dff9b4f4-6536-4bff-85cb-35ca7c017ae5">
 
 - (3) コマンドターミナルから (2)のフォルダに移動して,下記のコマンドを実行します。
   - 「2nd.bat」または「2nd.sh」を起動することでも起動できます。
+
 ```
   $ cd (解凍先フォルダ)
   $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 2nd
 ```
-![スクリーンショット 2023-10-07 16 20 18](https://github.com/yuuhayashi/citygml-osm/assets/4383607/302f254b-18bd-44fc-95c2-2c7f8fd31d00)
+
+<img width="720" alt="faile list" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/302f254b-18bd-44fc-95c2-2c7f8fd31d00">
+
   - 「`*.org.osm`」ファイル(OSMデータベース内の建物データ)が生成されます。
 
 - (4) 同様にして 下記のコマンドを実行します。
   - 「3rd.bat」または「3rd.sh」を起動することでも起動できます。
+
 ```
   $ cd (解凍先フォルダ)
   $ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 3rd
@@ -83,14 +87,16 @@ java -Dfile.encoding=utf-8 -jar citygml-osm-jar-with-dependencies.jar 1st
 ## Step ３ : 変換されたPOIの確認
 
 (1) JOSMを起動して、「`*.mrg.osm`」ファイルをJOSMにドロップしてください。<br/>生成されたデータを確認することができます。
-![_ Java OpenStreetMap Editor 2023_11_04 23_54_46](https://github.com/yuuhayashi/citygml-osm/assets/4383607/13c4a12f-62e4-41e3-9ade-c11cd4a02dd7)
 
-  JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認できるようになります。JOSMのフィルタ機能を使って `MLIT_PLATEAU:fixme` がついたPOIを表示することで確認できます。
+<img width="720" alt="JOSM" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/13c4a12f-62e4-41e3-9ade-c11cd4a02dd7">
+
+ JOSMで `*.mrg.osm` を開くことで既存データと重複するPOIが確認できるようになります。JOSMのフィルタ機能を使って `MLIT_PLATEAU:fixme` がついたPOIを表示することで確認できます。
 
 (2) JOSM上で、変換後のPOIを確認します。<br/>不要な（アップロードしたくない）POIは削除してください。（JOSM上から消えたPOIは更新されません）
   - 背景地図にできるだけ最新の航空写真を使用することで建物の有無をある程度確認できます。
   - 航空写真で判断できない場合は、現地調査で判断してください。
-![_ Java OpenStreetMap Editor 2023_11_04 23_59_08](https://github.com/yuuhayashi/citygml-osm/assets/4383607/2c0556c9-b218-4548-b11b-52312096a042)
+
+<img width="720" alt="JOSM" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/2c0556c9-b218-4548-b11b-52312096a042">
 
 (3) JOSMで 既存データとの重複を確認し、PLATEAUデータのインポートをやめたい場合には その部分のPOIをJOSM上で「削除」してください。削除予定のPOIもそのPOIを「削除」することで削除を取りやめることができます。（削除予定のPOIをJOSM状に残すとそのPOIが削除されます）
   - 背景地図に `OpenStreetMap Cart (Standard)` を使うことで、既存の建物を表示することができます。
