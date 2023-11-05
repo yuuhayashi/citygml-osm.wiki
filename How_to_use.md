@@ -11,7 +11,7 @@
 java -version
 ```
 
-![PowerShell 7 (x64) 2023_11_04 20_28_03](https://github.com/yuuhayashi/citygml-osm/assets/4383607/2b156ca5-c7df-41ff-818d-70f0501d11dd)
+<img width="720" alt="java-version" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/2b156ca5-c7df-41ff-818d-70f0501d11dd">
 
 この例では「Java 11」がインストール済みとなっています。
 
