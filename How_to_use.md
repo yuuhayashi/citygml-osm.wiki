@@ -201,7 +201,7 @@ JOSMで、「妥当性検査」を実施してエラーやワーニングが出�
   1. 直前に更新したオブジェクトを選択する。
   2. JOSMメニューの「表示」ー「詳細な情報」を選択する。
 
-  <img width="720" alt="5-1 変更セット" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/559d2621-7133-4cb2-9f29-9983031b38a8">
+<img width="720" src="https://github.com/yuuhayashi/citygml-osm/assets/4383607/559d2621-7133-4cb2-9f29-9983031b38a8">
 
   3. 「変更セット」が表示されます。
 
