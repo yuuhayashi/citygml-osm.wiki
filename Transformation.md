@@ -22,6 +22,7 @@
 | 分類		| `bldg:class`		| 建築物の形態による区分 '[Building_class.xml](doc/citygml/codelists/Building_class.xml)'	|
 | 用途		| `bldg:usage`		| 建築物の主な使いみち。代表的な用途 '[Building_usage.xml](doc/citygml/codelists/Building_usage.xml)'	|
 | 建築年		| `bldg:yearOfConstruction`	| 建築物が建築された年					|
+| 調査年		| `uro:buildingDetailAttribute`<br/>└`uro:BuildingDetailAttribute`<br/>　└`uro:surveyYear`	| 建築物が調査された年 |
 | 計測高さ	| `bldg:measuredHeight`	| 地盤面からの建築物の高さ(m)				|
 | 地上階数	| `bldg:storeysAboveGround`	| 建物の地上部分の階数（日本的な数え方）正の整数値	|
 | 地下階数	| `bldg:storeysBelowGround`	| 建物の地下部分の階数 正の整数値			|
@@ -133,14 +134,16 @@ OSMファイルへの変換項目
 
 | 項目		| OSMタグ					| 説明												|
 | --------	| ------------------------- | -------------------------------------------------	|
-| 建物ID		| `k="ref:MLIT_PLATEAU"`		| **建物ID**	|
-| 建物		| `k="building"`			| リレーション:buildingのメンバーの場合は `k="building:part"。**v**の値は'[bldg:usage 用途](conversion.json)'から取得する	|
+| 建物ID		| `k="ref:MLIT_PLATEAU"` | **建物ID**	|
+| 建物		| `k="building"`	| リレーション:buildingのメンバーの場合は `k="building:part"。**v**の値は'[bldg:usage 用途](conversion.json)'から取得する	|
 | 建物名称	| `k="name"`		| リレーション:buildingのメンバーの場合は、`k="name"`		|
-| 住所		| `k="addr:full"`			| **住所**											|
-| 建物高さ	| `k="height"`				| **計測高さ(m)**`bldg:measuredHeight`, `bldg:measuredHeight`がない場合は、`lod1Solid`と`lod0[RoofEdge,FoodPrint`から算出する<br/>(小数点以下2桁まで有効)	|
-| 標高		| `k="ele"`				| **建築物形状の高度(m)**	`bldg:lod1Solid`の最低高度<br/>(小数点以下1桁まで有効)		|
-| 地上階数	| `k="building:levels"`	| 建物の地上部分の階数（日本的な数え方） 正の整数値			|
-| 地下階数	| `k="building:levels:underground"`	| 建物の地下部分の階数 正の整数値				|
+| 住所		| `k="addr:full"`	| **住所**											|
+| 建物高さ	| `k="height"`		| **計測高さ(m)**`bldg:measuredHeight`, `bldg:measuredHeight`がない場合は、`lod1Solid`と`lod0[RoofEdge,FoodPrint`から算出する<br/>(小数点以下2桁まで有効)	|
+| 標高		| `k="ele"`		| **建築物形状の高度(m)**	`bldg:lod1Solid`の最低高度<br/>(小数点以下1桁まで有効) |
+| 地上階数	| `k="building:levels"`	| 建物の地上部分の階数（日本的な数え方） 正の整数値	|
+| 地下階数	| `k="building:levels:underground"`	| 建物の地下部分の階数 正の整数値	|
+| 建築年		| `k="start_date"`	| `bldg:yearOfConstruction`の値	|
+| 調査年		| `k="survey:date"`	| `uro:surveyYear`の値 (citygml-osm v2.2.1以降より)	|
 
 ### 建物種別 `k="building"`
 - GML::`bldg:usage`の値を'[conversion.json](conversion.json)'で変換して、`building=*`に割り当てる。	
@@ -176,6 +179,10 @@ OSMファイルへの変換項目
 - ビルパーツの'建築年'を「建築年`start_date`」とする。
 - ビルリレーションには「建築年」を反映させない。[Issue 39](https://github.com/yuuhayashi/citygml-osm/issues/39)
 
+### 調査年 `survey:date`
+- GML::`uro:surveyYear`の値を`survey:date`の値とする
+- ビルパーツの'調査年'を「調査年`survey:date`」とする。
+- ビルリレーションには「調査年」を反映させない。
 
 ## POI構成
 
