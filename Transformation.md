@@ -160,30 +160,36 @@ OSMファイルへの変換項目
 ### 建物高さ `ele`
 - `bldg:lod1Solid`の'高度'値の最低値
 - 複合ビルの場合は、全ビルパーツの最低値
+- 値の範囲は -9999.0 〜 9999.0 とし、範囲外の値の場合は無効なタグとして変換しない
 
 ### 建物高さ `height`
 - `building:height`とはしない
 - 単体ビルの場合は、`bldg:measuredHeight`。
 - 単体ビルで、`bldg:measuredHeight`がない場合は、`lod1Solid`と`lod0[RoofEdge,FoodPrint`から算出する
 - 複合ビルの場合は、複合ビルの'最低標高'を求め、全ビルパーツの'最低標高'からの'高さ'の最大値。'標高'が設定されていないビルパーツは全ビルパーツの'最低標高’からの高さが設定されているとみなす。
+- 値の範囲は -9999.0 〜 9999.0 とし、範囲外の値の場合は無効なタグとして変換しない
 
 ### 地上階 `building:levels`
 - 単体ビルの場合は、`building:levels`。
 - 複合ビルの場合は、全ビルパーツの最大'地上階'をリレーションの「地上階'building:levels'」とする。
+- 値の範囲は -9999 〜 9999 とし、範囲外の値の場合は無効なタグとして変換しない
 
 ### 地下階 `building:levels:underground`
 - 単体ビルの場合は、`building:levels:underground`。
 - 複合ビルの場合は、全ビルパーツの最大'地下階'をリレーションの「地下階'building:levels:underground'」とする。
+- 値の範囲は -9999 〜 9999 とし、範囲外の値の場合は無効なタグとして変換しない
 
 ### 建築年 `start_date`
 - GML::`bldg:yearOfConstruction`の値を`start_date`の値とする
 - ビルパーツの'建築年'を「建築年`start_date`」とする。
 - ビルリレーションには「建築年」を反映させない。[Issue 39](https://github.com/yuuhayashi/citygml-osm/issues/39)
+- 値の範囲は -9999 〜 9999 とし、範囲外の値の場合は無効なタグとして変換しない
 
 ### 調査年 `survey:date`
 - GML::`uro:surveyYear`の値を`survey:date`の値とする
 - ビルパーツの'調査年'を「調査年`survey:date`」とする。
 - ビルリレーションには「調査年」を反映させない。
+- 値の範囲は -9999 〜 9999 とし、範囲外の値の場合は無効なタグとして変換しない
 
 ## POI構成
 
