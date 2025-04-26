@@ -104,7 +104,7 @@
 		{"code":"422","name":"文教厚生施設",	"building":"public"},
 		{"code":"431","name":"運輸倉庫施設",	"building":"warehouse"},
 		{"code":"441","name":"工場",		"building":"industrial"},
-		{"code":"451","name":"農林漁施設", "building":"agricultural"},
+		{"code":"451","name":"農林漁施設", "building":"farm_auxiliary"},
 		{"code":"453","name":"防衛施設",	"building":"military"}
 	]
 }
