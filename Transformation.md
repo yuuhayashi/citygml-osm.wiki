@@ -155,7 +155,7 @@ OSMファイルへの変換項目
 - 建物ポリゴン `Relation::type="multipolygon"` の場合は、`k="name"`とする
 - 建物リレーション `Relation::type="building"`の場合は、`k="name"`とする
 - 建物パーツ `member::role="part"`->`building=yes` の場合は、`k="name"`とする
-- <del>複合ビルの場合は、構成部位の名称のうちで、最も文字数が多いものを「合成名称」にする（Relation:`k="name"`の`v=合成名称`）</del> --> [Issue #51](https://github.com/yuuhayashi/citygml-osm/issues/51)
+- リレーションの"name"には名前のある"building:part"の中で面積が最大のものを採用する <del>複合ビルの場合は、構成部位の名称のうちで、最も文字数が多いものを「合成名称」にする（Relation:`k="name"`の`v=合成名称`）</del> --> [Issue #51](https://github.com/yuuhayashi/citygml-osm/issues/51)
 
 ### 建物高さ `ele`
 - `bldg:lod1Solid`の'高度'値の最低値
